@@ -3,32 +3,32 @@
 <style>
 :root{color-scheme:dark;--bg:#101522;--panel:#1c2435;--line:#3c4960;--accent:#66c0ff;--text:#f2f6ff;--muted:#b8c5da}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top right,#1b4862 0,transparent 44%),var(--bg);font:15px/1.55 system-ui,sans-serif;color:var(--text)}header,main,footer{max-width:1050px;margin:auto;padding:20px}header{display:flex;justify-content:space-between;align-items:center;gap:15px;border-bottom:1px solid var(--line)}a{color:var(--accent)}h1{font-size:clamp(36px,7vw,64px);line-height:1.1;margin:25px 0 8px}h2{font-size:23px;margin:0 0 12px}.muted{color:var(--muted)}.eyebrow{color:var(--accent);text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:800}.panel{padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:15px;margin:19px 0}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls>div{min-width:0}label{display:block;margin-bottom:5px;color:var(--muted)}select,input,button{font:inherit;border-radius:8px;min-height:44px;padding:10px;background:#101827;border:1px solid var(--line);color:var(--text)}select,input{width:100%}button{cursor:pointer}button.primary{background:var(--accent);color:#071522;border:0;font-weight:800}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.actions button{flex:1}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);padding:18px;border-radius:12px}.card h3{margin:0 0 12px;font-size:22px}.card ul{padding-left:23px;margin:0}.card li{padding:4px 0}.card li label{display:flex;align-items:start;gap:8px;color:var(--text)}.card input[type=checkbox]{width:auto;min-height:auto;margin-top:5px;accent-color:var(--accent)}.pill{display:inline-block;border:1px solid #6b839a;border-radius:20px;padding:3px 10px;color:var(--accent);font-size:12px}.note{border-left:3px solid var(--accent);padding-left:13px;color:var(--muted)}#status{color:var(--accent);min-height:24px}footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line)}details{margin:20px 0}summary{cursor:pointer}#manual-fields[hidden]{display:none}@media(max-width:650px){.controls,.grid{grid-template-columns:1fr}header{align-items:start;flex-direction:column}.panel{padding:16px}}@media print{body{background:white;color:black}header,.controls,.actions,footer,.note,details,#status,.eyebrow,#manual-fields{display:none!important}.card{background:white;color:black;break-inside:avoid}.card li label{color:black}.muted{color:#555}}
 .dictionary-tools{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end;margin:14px 0}.dictionary-tools input{width:100%}.dictionary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.dictionary-entry{border:1px solid var(--line);border-radius:10px;padding:14px;background:#121a2a}.dictionary-entry summary{font-weight:700;color:#fff}.dictionary-entry p{margin:12px 0 5px}.dictionary-entry .example{color:#b0e3ff}.dictionary-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.dictionary-chips button{min-height:38px;padding:8px 12px;border-color:#5d87a5;color:#b9e5ff}#dc-dictionary-count{color:var(--muted);margin:0 0 12px}@media(max-width:650px){.dictionary-grid,.dictionary-tools{grid-template-columns:1fr}}@media print{#dc-dictionary{display:none!important}}
+.dc-rules-button{margin:14px 0}@media print{.dc-rules-button{display:none}}
 </style></head><body>
 <header><strong>LEGENDARY · EL MULTIVERSO DE JACO</strong><a href="./index.html">← Volver a Marvel</a></header>
 <main><p class="eyebrow">Universo independiente</p><h1>LEGENDARY <span style="color:var(--accent)">DC</span></h1><p class="muted">Prepara partidas de DC sin mezclar cartas ni preferencias con Marvel. Funciona sin conexión después de instalar la actualización.</p>
 <section class="panel"><h2>Configurar partida</h2><div class="controls">
 <div><label for="players">Jugadores</label><select id="players"><option value="1">1 · Solitario</option><option value="2">2 jugadores</option><option value="3">3 jugadores</option><option value="4" selected>4 jugadores</option><option value="5">5 jugadores</option></select></div>
 <div><label for="master">Mastermind</label><select id="master"><option value="">Al azar</option></select></div>
-<div><label for="scheme">Plan (Scheme)</label><select id="scheme"><option value="">Al azar entre planes verificados</option></select></div>
+<div><label for="scheme">Plan (Scheme)</label><select id="scheme"><option value="">Al azar</option></select></div>
 <div><label for="mode">Dificultad del jefe</label><select id="mode"><option value="normal">Normal</option><option value="epic">Épica</option></select></div></div>
-<div id="manual-fields" hidden><p class="note">Escribe el nombre y los Scheme Twists indicados por tu carta. Los efectos especiales del plan se aplican leyendo esa carta.</p><div class="controls"><div><label for="manual-name">Nombre del plan</label><input id="manual-name" placeholder="Nombre exacto de la carta"></div><div><label for="manual-twists">Scheme Twists</label><input id="manual-twists" type="number" min="0" max="30" placeholder="Número del plan"></div></div></div>
+<div id="manual-fields" hidden><p class="note">Escribe el nombre y los Scheme Twists de tu carta. Para un plan fuera del catálogo, aplica su Setup al resultado.</p><div class="controls"><div><label for="manual-name">Nombre del plan</label><input id="manual-name" placeholder="Nombre exacto de la carta"></div><div><label for="manual-twists">Scheme Twists</label><input id="manual-twists" type="number" min="0" max="30" placeholder="Número del plan"></div></div></div>
 <div class="actions"><button class="primary" id="generate">Generar partida ✦</button><button id="copy">Copiar preparación</button><button id="print">Imprimir</button></div><p id="status" role="status"></p></section>
 <div id="dc-history-anchor"></div><section id="result" aria-live="polite"></section>
 <section class="panel" id="dc-dictionary" aria-labelledby="dc-dictionary-title"><p class="eyebrow">Consulta durante la partida</p><h2 id="dc-dictionary-title">📖 Diccionario de DC</h2><p class="muted">Reglas oficiales explicadas en español con ejemplos. Los términos se mantienen en inglés para encontrarlos en tus cartas.</p>
 <div class="dictionary-tools"><div><label for="dc-dictionary-search">Buscar habilidad o regla</label><input id="dc-dictionary-search" type="search" placeholder="Ej.: Hope, Transform, Sidekick…" autocomplete="off"></div><button id="dc-dictionary-toggle" type="button" aria-expanded="false">Abrir diccionario</button></div>
 <div id="dc-dictionary-body" hidden><div class="dictionary-chips" id="dc-dictionary-chips"></div><p id="dc-dictionary-count" role="status"></p><div id="dc-dictionary-list" class="dictionary-grid"></div></div></section>
-<details class="panel"><summary>Reglas, catálogo y alcance de DC</summary><p>El juego base contiene 14 héroes, 5 Masterminds (con versión épica), 7 grupos de villanos y 4 grupos de esbirros. Los planes del sorteo automático son los que tienen nombre y cantidad de giros contrastados. Para cualquier otro plan de tu caja, utiliza «Introducir otro plan» y copia los datos de la carta.</p><p>El generador aplica los grupos y cantidades generales del reglamento. Las instrucciones particulares de cada Scheme y el grupo «Always Leads» de cada jefe se deben comprobar en las cartas físicas; no se sustituyen por reglas inventadas.</p><p><a href="https://upperdeck.com/wp-content/uploads/2026/08/Legendary-DC-Core-Rulebook.pdf" target="_blank" rel="noopener">Reglamento oficial de Legendary DC</a> · <a href="https://upperdeck.com/legendary-dc/" target="_blank" rel="noopener">Información oficial del juego</a></p></details>
+<details class="panel"><summary>Reglas y catálogo de DC</summary><p>El Randomizer aplica la preparación de los 9 Schemes y los 5 Masterminds de la caja base. Los grupos y héroes obligatorios ocupan una plaza y pueden repetirse aunque hayas activado el historial. En solitario se omite «Always Leads» y se aplica el Setup del Scheme.</p><p><a href="https://upperdeck.com/wp-content/uploads/2026/08/Legendary-DC-Core-Rulebook.pdf" target="_blank" rel="noopener">Reglamento oficial de Legendary DC</a> · <a href="https://upperdeck.com/legendary-dc/" target="_blank" rel="noopener">Información oficial del juego</a></p></details>
 </main><footer>Herramienta independiente de aficionados. Sin afiliación con DC ni Upper Deck.</footer>
 <script src="./no-repeat.js"></script>
+<script src="./dc-setup.js"></script>
 <script>
 const HEROES=['Aquaman','Batman','Black Canary','Cyborg','The Flash (Barry Allen)','Green Arrow','Green Lantern (John Stewart)','Hawkgirl','Martian Manhunter','Nightwing','Starfire','Superman','Wonder Woman','Zatanna'];
 const MASTERS=['Captain Cold','Circe','Deathstroke','Lex Luthor','The Joker'];
 const VILLAINS=['Fearsome Five','Gotham City Underworld','Legion of Doom','Rogues','Superman Revenge Squad','Titans for Hire','Villainy Inc.'];
 const HENCHMEN=['Bestiamorphs','Devoted Goons','H.I.V.E. Soldiers','Manhunters'];
-const SCHEMES=[{name:'Break Open S.T.A.R. Labs Virus Bank',twists:10},{name:'The 12 Labors of All-Star Superman',twists:11},{name:'Merge Earth with Bizarro World',twists:8}];
 const $=id=>document.getElementById(id);const pick=(a,n)=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b.slice(0,n);};
 const escapeHTML=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const counts={1:{heroes:3,villains:1,hench:1,bystanders:1},2:{heroes:5,villains:2,hench:1,bystanders:2},3:{heroes:5,villains:3,hench:1,bystanders:8},4:{heroes:5,villains:4,hench:2,bystanders:8},5:{heroes:6,villains:5,hench:2,bystanders:16}};
 let current=null;
 const dcHistory=LegendaryNoRepeat.create('dc',()=>({masters:MASTERS,heroes:HEROES,villains:VILLAINS,henchmen:HENCHMEN,schemes:SCHEMES.map(x=>x.name)}));
 dcHistory.mount($('dc-history-anchor'));
@@ -37,49 +37,128 @@ function save(){try{localStorage.setItem('legendary-dc-settings-v1',JSON.stringi
 function restore(){try{const p=JSON.parse(localStorage.getItem('legendary-dc-settings-v1'));if(!p)return;for(const id of ['players','master','scheme','mode'])if([...$(id).options].some(o=>o.value===p[id]))$(id).value=p[id];$('manual-name').value=p.manualName||'';$('manual-twists').value=p.manualTwists??'';}catch{}}
 function lineList(items){return '<ul>'+items.map(t=>'<li><label><input type="checkbox"><span>'+escapeHTML(t)+'</span></label></li>').join('')+'</ul>';}
 function card(title,content){return '<article class="card"><h3>'+escapeHTML(title)+'</h3>'+content+'</article>';}
-function formatResult(r){const groupInfo=r.p===1?'2 cartas al mazo y 2 en la ciudad':'10 cartas de cada grupo';return `<div class="grid">${card('🦸 Héroes',lineList(r.heroes.map(x=>x+' · 14 cartas')))}${card('🎭 Mastermind y plan','<h3>'+escapeHTML(r.master)+(r.epic?' · Épico':'')+'</h3><p>'+escapeHTML(r.scheme.name)+'</p><p class="pill">'+r.scheme.twists+' Scheme Twists</p>')}${card('👹 Villanos y esbirros',lineList([...r.villains.map(x=>x+' · 8 cartas'),...r.henchmen.map(x=>x+' · '+groupInfo)]))}${card('📦 Preparación',lineList([r.bystanders+' Bystanders','5 Master Strikes',r.scheme.twists+' Scheme Twists','Cada jugador: 8 Checkmate Pawns + 4 Checkmate Knights; robar 6 cartas','Preparar Supports, Daring Sidekicks y Wounds','Marcador de Hope/Fear listo','Comprobar y aplicar el grupo Always Leads del Mastermind','Leer y aplicar todas las instrucciones de Setup del Scheme',...(r.p>=4?['Ronda inicial: no revelar villano en el primer turno de cada jugador']:[])]))}</div><p class="note">Recuerda: algunas cartas de DC transforman héroes y algunos planes modifican la preparación. Este resumen no reemplaza sus instrucciones particulares.</p>`;}
+function groupLine(r, category, name, cards){
+ const source=r.groups[category].required.get(name);
+ const label=name==='Bestiamorphs'?'Beastiamorphs':name;
+ return label+' · '+cards+(source?' · Obligatorio por '+source:'');
+}
+
+function deckLists(r){
+ const scheme=r.scheme;
+ return {
+   heroes:r.heroes.map(name=>groupLine(r,'heroes',name,'14 cartas')),
+   villains:r.villains.map(name=>groupLine(r,'villains',name,
+     scheme.setAside && name===scheme.villain?'sin '+scheme.setAside:'8 cartas')),
+   henchmen:r.henchmen.map(name=>groupLine(r,'henchmen',name,
+     r.p===1?'2 cartas al mazo y 2 a la ciudad al inicio del primer turno':'10 cartas')),
+   side:scheme.sideDeck ? [...r.sideVillains.map(name=>name+' · 8 cartas'),
+     scheme.sideDeck.bystanders+' Bystanders'] : [],
+   prep:[
+     ...(scheme.bystanderReserve?[scheme.bystanderReserve]:[]),
+     r.bystanders+' Bystanders al mazo de villanos',
+     '5 Master Strikes',
+     scheme.twists+' Scheme Twists',
+     ...(scheme.instructions??[]),
+     ...(scheme.extraVillains?['El total de grupos del mazo de villanos incluye el grupo adicional del Scheme.']:[]),
+     ...(scheme.manual?['Aplica las instrucciones de Setup de tu Scheme.']:[]),
+     ...(r.p===1?['Solitario: omite «Always Leads». Si el Mastermind o una de sus tácticas menciona su grupo habitual y no está en juego, usa el grupo de esa categoría elegido para la partida.']:[]),
+     'Cada jugador: 8 Checkmate Pawns + 4 Checkmate Knights. Robar 6 cartas.',
+     'Preparar Supports, Daring Sidekicks y Wounds',
+     'Poner el marcador de Hope/Fear en 0',
+     ...(r.p>=4?['Ronda inicial: no revelar carta del mazo de villanos en el primer turno de cada jugador']:[])
+   ]
+ };
+}
+
+function formatResult(r){
+ const lists=deckLists(r);
+ const summary='<h3>'+escapeHTML(r.master)+(r.epic?' · Épico':'')+'</h3><p>'+
+   escapeHTML(r.scheme.name)+'</p><p class="pill">'+r.scheme.twists+' Scheme Twists</p>';
+ return '<div class="grid">'+
+   card('🦸 Héroes ('+r.heroes.length+')',lineList(lists.heroes))+
+   card('🎭 Mastermind y plan',summary)+
+   card('👹 Mazo de villanos',lineList([...lists.villains,...lists.henchmen]))+
+   card('📦 Preparación',lineList(lists.prep))+
+   (r.scheme.sideDeck?card('Mazo aparte · '+r.scheme.sideDeck.name,lineList(lists.side)):'')+
+   '</div>';
+}
+
 function generate(record=false){
  current=null;
  $('result').replaceChildren();
  save();
- const p=Number($('players').value),cfg=counts[p];
- const eligible=(k,names)=>dcHistory.available(k,names);
- const manual=$('scheme').value==='manual';
- let scheme;
- if(manual){
-   const name=$('manual-name').value.trim(),twists=Number($('manual-twists').value);
+ const p=Number($('players').value);
+ const chosenScheme=$('scheme').value;
+ let plans=chosenScheme===''?SCHEMES:[SCHEMES[Number(chosenScheme)]];
+ if(chosenScheme==='manual'){
+   const name=$('manual-name').value.trim();
+   const twists=Number($('manual-twists').value);
    if(!name||$('manual-twists').value===''||!Number.isInteger(twists)||twists<0||twists>30){
-     $('status').textContent='Introduce un plan y un número válido de Scheme Twists.';return;
+     $('status').textContent='Introduce un plan y un número válido de Scheme Twists.';
+     return;
    }
-   scheme={name,twists};
- } else {
-   let plans=$('scheme').value===''?SCHEMES:[SCHEMES[Number($('scheme').value)]];
-   plans=plans.filter(x=>dcHistory.allow('schemes',x.name));
-   if(!plans.length){$('status').textContent='No quedan planes disponibles. Resetea Planes o desactiva su casilla.';return;}
-   scheme=pick(plans,1)[0];
+   const known=SCHEMES.find(scheme=>scheme.name.toLowerCase()===name.toLowerCase());
+   plans=[{...(known??{name,manual:true}),twists}];
  }
- if(!dcHistory.allow('schemes',scheme.name)){
-   $('status').textContent='Este plan ya se utilizó. Resetea Planes o desactiva su casilla.';return;
+ plans=plans.filter(scheme=>dcHistory.allow('schemes',scheme.name));
+ if(!plans.length){
+   $('status').textContent='No hay un plan disponible. Resetea Planes o desactiva su casilla.';
+   return;
  }
- const masters=eligible('masters',$('master').value?[$('master').value]:MASTERS);
- const heroes=eligible('heroes',HEROES);
- const villains=eligible('villains',VILLAINS);
- const henchmen=eligible('henchmen',HENCHMEN);
- const missing=[];
- if(!masters.length)missing.push('Masterminds');
- if(heroes.length<cfg.heroes)missing.push('Héroes ('+heroes.length+'/'+cfg.heroes+')');
- if(villains.length<cfg.villains)missing.push('Villanos ('+villains.length+'/'+cfg.villains+')');
- if(henchmen.length<cfg.hench)missing.push('Esbirros ('+henchmen.length+'/'+cfg.hench+')');
- if(missing.length){$('status').textContent='No hay suficientes cartas sin repetir: '+missing.join(', ')+'. Resetea esas categorías o desactiva sus casillas.';return;}
- const next={p,scheme,master:pick(masters,1)[0],epic:$('mode').value==='epic',
-   heroes:pick(heroes,cfg.heroes),villains:pick(villains,cfg.villains),henchmen:pick(henchmen,cfg.hench),bystanders:cfg.bystanders};
- current=next;
+ const selectedMaster=$('master').value;
+ const masters=dcHistory.available('masters',selectedMaster?[selectedMaster]:MASTERS);
+ if(!masters.length){
+   $('status').textContent='No hay un Mastermind disponible. Elige otro, resetea Masterminds o desactiva su casilla.';
+   return;
+ }
+ const available={
+   heroes:dcHistory.available('heroes',HEROES),
+   villains:dcHistory.available('villains',VILLAINS),
+   henchmen:dcHistory.available('henchmen',HENCHMEN)
+ };
+ const setups=plans.map(scheme=>masters.map(master=>dcSetup(p,scheme,master,available)));
+ const playable=setups.map(options=>options.filter(setup=>!setup.missing.length)).filter(options=>options.length);
+ if(!playable.length){
+   const closest=setups.flat().reduce((best,setup)=>setup.missing.length<best.missing.length?setup:best);
+   $('status').textContent='No hay cartas suficientes sin repetir para completar el sorteo. Para '+
+     closest.master+' con '+closest.scheme.name+' faltan '+closest.missing.join(', ')+
+     '. Resetea esas categorías o desactiva sus casillas.';
+   return;
+ }
+ const setup=pick(pick(playable,1)[0],1)[0];
+ const selections=Object.fromEntries(Object.entries(setup.groups).map(([category,group])=>[
+   category,[...group.required.keys(),...pick(group.random,group.remaining)]
+ ]));
+ current={
+   ...setup,p,epic:$('mode').value==='epic',
+   heroes:selections.heroes,henchmen:selections.henchmen,
+   villains:selections.villains.slice(0,setup.mainVillains),
+   sideVillains:selections.villains.slice(setup.mainVillains)
+ };
  $('result').innerHTML=formatResult(current);
- if(record)dcHistory.commit({masters:[next.master],heroes:next.heroes,villains:next.villains,henchmen:next.henchmen,schemes:[next.scheme.name]});
- $('status').textContent=(record?'Partida registrada. ':'Vista previa (no registrada). ')+'Comprueba Always Leads y el Setup del plan.';
+ const dictionaryButton=document.createElement('button');
+ dictionaryButton.type='button';
+ dictionaryButton.className='dc-rules-button';
+ dictionaryButton.textContent='📖 Consultar reglas de DC';
+ dictionaryButton.addEventListener('click',()=>dcOpenDictionary());
+ $('result').prepend(dictionaryButton);
+ if(record)dcHistory.commit({...selections,masters:[setup.master],schemes:[setup.scheme.name]});
+ $('status').textContent=record?'Partida registrada.':'Vista previa (sin registrar).';
 }
-function printable(r){return ['LEGENDARY DC · '+r.p+' jugadores','Mastermind: '+r.master+(r.epic?' (épico)':''),'Scheme: '+r.scheme.name+' · '+r.scheme.twists+' Twists','Héroes: '+r.heroes.join(', '),'Villanos: '+r.villains.join(', '),'Esbirros: '+r.henchmen.join(', '),'Bystanders: '+r.bystanders,'Master Strikes: 5',r.p===1?'Solitario: 2 esbirros al mazo y 2 a la ciudad':'Esbirros: 10 cartas por grupo','Comprobar Always Leads del Mastermind y Setup del Scheme.','Preparar Hope/Fear, Supports, Sidekicks, Wounds y mazos iniciales.'].join('\n');}
-chooseOptions();restore();$('manual-fields').hidden=$('scheme').value!=='manual';$('scheme').addEventListener('change',()=>{$('manual-fields').hidden=$('scheme').value!=='manual';save();});for(const id of ['players','master','mode','manual-name','manual-twists'])$(id).addEventListener('change',save);$('generate').onclick=()=>generate(true);$('print').onclick=()=>window.print();$('copy').onclick=async()=>{if(!current){$('status').textContent='Primero genera una partida.';return;}const text=printable(current);try{await navigator.clipboard.writeText(text);$('status').textContent='Preparación copiada.';}catch{const input=document.createElement('textarea');input.value=text;input.style.width='100%';$('result').prepend(input);input.select();$('status').textContent='Selecciona el texto y cópialo manualmente.';}};generate();
+
+function printable(r){
+ const lists=deckLists(r);
+ return [
+   'LEGENDARY DC · '+(r.p===1?'Solitario':r.p+' jugadores'),
+   'Mastermind · '+r.master+(r.epic?' (épico)':''),
+   'Scheme · '+r.scheme.name+' · '+r.scheme.twists+' Twists',
+   '', 'Héroes', ...lists.heroes,
+   '', 'Mazo de villanos', ...lists.villains, ...lists.henchmen,
+   ...(r.scheme.sideDeck?['','Mazo aparte · '+r.scheme.sideDeck.name,...lists.side]:[]),
+   '', 'Preparación', ...lists.prep
+ ].join('\n');
+}
+chooseOptions();restore();$('manual-fields').hidden=$('scheme').value!=='manual';$('scheme').addEventListener('change',()=>{$('manual-fields').hidden=$('scheme').value!=='manual';save();});for(const id of ['players','master','mode','manual-name','manual-twists'])$(id).addEventListener('change',save);$('generate').onclick=()=>generate(true);$('print').onclick=()=>window.print();$('copy').onclick=async()=>{if(!current){$('status').textContent='Primero genera una partida.';return;}const text=printable(current);try{await navigator.clipboard.writeText(text);$('status').textContent='Preparación copiada.';}catch{const input=document.createElement('textarea');input.value=text;input.style.width='100%';$('result').prepend(input);input.select();$('status').textContent='Selecciona el texto y cópialo manualmente.';}};
 </script>
 <script>
 // Resúmenes propios basados en el reglamento oficial de Legendary DC, páginas 13–22.
@@ -92,7 +171,7 @@ const DC_RULES=[
 {name:'Transform / Transformed',tags:'transformar transformación héroe',rule:'Las cartas Transformed se reservan fuera del mazo de héroes. Cuando una carta se transforma, primero resuelve todos sus efectos y puntos, retírala a la reserva de transformación y pon su versión transformada en tu mano. Puedes jugarla ese mismo turno.',example:'Juegas un héroe que se transforma, recibes sus puntos de ataque y después juegas inmediatamente la nueva carta transformada.'},
 {name:'Support',tags:'apoyo supports reclutar',rule:'Puedes reclutar un Support de su reserva por 3 puntos de reclutamiento, tantas veces como quieras en el turno. En la caja base, los Supports normales son grises y proporcionan 2 de reclutamiento.',example:'Con 6 de reclutamiento compras dos Supports y ambos van al descarte.'},
 {name:'Daring Sidekick / Sidekick',tags:'ayudante compañero sidekicks',rule:'Puedes reclutar como máximo un Sidekick por turno por 2 puntos de reclutamiento. Los efectos que digan «Gain a Sidekick» no cuentan como reclutamiento. Al jugar un Daring Sidekick recibes 1 de ataque, robas una carta y lo devuelves al fondo de su reserva.',example:'Reclutas un Sidekick; más tarde lo juegas para obtener 1 de ataque y robar 1 carta, y lo devuelves a la reserva.'},
-{name:'Always Leads',tags:'lidera obligatorios mastermind villanos',rule:'El Mastermind obliga a incluir el grupo de villanos o esbirros indicado en su carta. Si una regla especial del plan lo modifica, se aplica la instrucción específica que corresponda.',example:'Captain Cold indica un grupo Rogues: debe formar parte de los grupos usados, salvo una sustitución expresamente indicada por el plan.'},
+{name:'Always Leads',tags:'lidera obligatorios mastermind villanos',rule:'En partidas de 2 a 5 jugadores, el grupo indicado por el Mastermind ocupa una de las plazas del mazo de villanos. En solitario se omite esta obligación y se sigue el Setup del Scheme.',example:'Con 3 jugadores y Captain Cold, el grupo Rogues ocupa una plaza y se sortean otros dos grupos de villanos.'},
 {name:'Epic Mastermind',tags:'épico jefe dificultad',rule:'Los cinco Masterminds de la caja base tienen lado épico. Utiliza el lado elegido de la carta de jefe y aplica sus reglas; sus cuatro tácticas permanecen bajo él.',example:'Seleccionas Deathstroke épico: empleas los valores y efectos del lado Epic, no los normales.'},
 {name:'Frozen Heroes',tags:'congelados Captain Cold',rule:'Las cartas Frozen del HQ quedan boca abajo y no pueden reclutarse mientras estén congeladas. Captain Cold permite pagar 1 punto de reclutamiento para descongelar una carta, según sus instrucciones.',example:'Hay un héroe boca abajo en el HQ: pagas 1 para descongelarlo antes de poder reclutarlo.'},
 {name:'Solo Mode · Henchmen',tags:'solitario esbirros setup',rule:'Con un jugador, elige un grupo de esbirros: coloca 2 de sus cartas en el mazo de villanos y otras 2 directamente en la ciudad antes del primer turno.',example:'Con Devoted Goons, comienzas con 2 en la ciudad y barajas otros 2 en el mazo de villanos.'},
@@ -108,6 +187,5 @@ function dcOpenDictionary(term=''){$('dc-dictionary-body').hidden=false;$('dc-di
 $('dc-dictionary-toggle').addEventListener('click',()=>{if($('dc-dictionary-body').hidden)dcOpenDictionary();else{$('dc-dictionary-body').hidden=true;$('dc-dictionary-toggle').textContent='Abrir diccionario';$('dc-dictionary-toggle').setAttribute('aria-expanded','false');}});
 $('dc-dictionary-search').addEventListener('input',()=>{if($('dc-dictionary-body').hidden)dcOpenDictionary($('dc-dictionary-search').value);else dcRefreshDictionary();});
 for(const term of ['Inspire Hope','Inspire Fear','Transform','Sidekick','Solo Mode']){const b=document.createElement('button');b.type='button';b.textContent=term;b.addEventListener('click',()=>dcOpenDictionary(term));$('dc-dictionary-chips').appendChild(b);}
-const dcOriginalGenerate=generate;generate=function(record=false){dcOriginalGenerate(record);if(current){const button=document.createElement('button');button.type='button';button.textContent='📖 Consultar reglas de DC';button.style.margin='14px 0';button.addEventListener('click',()=>dcOpenDictionary());$('result').prepend(button);}};
 dcRefreshDictionary();generate();
 </script><script src="./pwa-setup.js" defer></script></body></html>

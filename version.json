@@ -1,5 +1,5 @@
 {
-  "version": "1.7.0",
-  "date": "2026-11-25",
-  "notes": "Sorteo sin repeticiones configurable por categoría, con historial independiente para Marvel y DC, reset y avisos de agotamiento."
+  "version": "1.8.0",
+  "date": "2026-12-08",
+  "notes": "DC aplica Always Leads y la preparación de los 9 Schemes. Los grupos obligatorios ocupan su plaza y el historial filtra los sorteos restantes."
 }
