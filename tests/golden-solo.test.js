@@ -1,0 +1,30 @@
+const assert=require('node:assert/strict');
+const G=require('../golden-solo.js');
+let s=G.blank();
+assert.equal(G.xpFor('vengador','loss',2,false),3);
+assert.equal(G.xpFor('cosmico','win',4,true),15);
+assert.equal(G.xpFor('legendario','win',4,true),13);
+assert.throws(()=>G.xpFor('agente','win',3,false));
+assert.throws(()=>G.purchased(s,'civil'));
+s=G.begin({...s,difficulty:'cosmico'});assert.throws(()=>G.begin(s));
+s=G.finish(s,{result:'win',tactics:4,noEscapes:true});
+assert.equal(G.balance(s),15);
+assert.throws(()=>G.finish(s,{result:'win',tactics:4,noEscapes:true}));
+s=G.purchased(s,'civil');s=G.equipped(s,'civil',true);assert.equal(G.balance(s),10);
+assert.throws(()=>G.purchased(s,'civil'));
+s=G.purchased(s,'ko');s=G.equipped(s,'ko',true);assert.equal(G.balance(s),0);
+s=G.begin(s);
+assert.throws(()=>G.equipped(s,'civil',false));
+s=G.finish(s,{result:'loss',tactics:2,noEscapes:false});assert.equal(G.balance(s),3);
+assert.deepEqual(G.normalize(JSON.parse(JSON.stringify(s))),s);
+console.log('Campaign core passed');
+const fs=require('fs');const html=fs.readFileSync(require('node:path').join(__dirname,'../index.html'),'utf8');
+const code=html.match(/<script>([\s\S]*?)<\/script>/)[1];const mod={exports:{}};
+new Function('module',code)(mod);
+const {generate,settingsFor,MASTERS,SCHEMES}=mod.exports;
+for(let i=0;i<100;i++){
+ let normal=generate(1);assert.equal(normal.heroes.length,3);assert.equal(normal.golden,false);
+ let g=generate(1,'','',false,['wi','sw1','sw2'],null,true);assert.equal(g.heroes.length,5);assert(g.villains.length>=2);assert.equal(g.golden,true);assert(!['nexus','fragmented','smash'].includes(g.scheme.id));if(g.master.villain)assert(g.villains.includes(g.master.villain));if(g.master.hench)assert(g.henchmen.includes(g.master.hench));
+}
+assert.throws(()=>generate(1,'','nexus',false,['wi'],null,true));
+console.log('Setup tests passed');

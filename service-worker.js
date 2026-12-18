@@ -1,5 +1,5 @@
-const CACHE_NAME = 'legendary-randomizer-v11';
-const APP_FILES = ['./', './index.html', './dc.html', './dc-setup.js', './no-repeat.js', './pwa-setup.js', './version.json', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const CACHE_NAME = 'legendary-randomizer-v12';
+const APP_FILES = ['./', './index.html', './dc.html', './dc-setup.js', './no-repeat.js', './golden-solo.js', './pwa-setup.js', './version.json', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', event => {
   // cache: reload fuerza archivos recientes también durante la instalación.
