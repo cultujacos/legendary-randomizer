@@ -92,3 +92,30 @@ assert.deepEqual(ordinary.villains,['The Deadlands']);
 assert.throws(()=>generate(1,'Hank Pym, Yellowjacket','zombies',false,SETS_ALL,makeHistory({villains:['Zombie Avengers','The Deadlands']}),false));
 assert.throws(()=>generate(1,'Hank Pym, Yellowjacket','zoo',false,SETS_ALL,makeHistory({villains:allNames.villains}),false));
 console.log('Auditoría: '+checked+' combinaciones válidas; '+expectedConflicts+' conflictos explícitos; historial y obligaciones comprobados.');
+
+// Ritmo Golden Solo 1.9.2: cuatro dificultades, todos los planes y rescate.
+const sensitive={kungfu:2,fountain:3,zombies:3,sidekicks:4,ambitions:4};
+assert.deepEqual(Object.fromEntries(Object.entries(G.ESCAPE_LIMITS).map(([id,s])=>[id,s.limit])),sensitive);
+for(const sc of SCHEMES)for(const level of Object.keys(G.LEVELS))for(const turn of [1,2,3,4,5,20]){
+ const expected=Object.hasOwn(sensitive,sc.id)?1:level==='cosmico'||(level==='legendario'&&turn>=4)?2:1;
+ assert.equal(G.villainCards(level,sc.id,turn),expected);
+ assert.equal(G.villainCards(level,sc.id,turn,true),expected-1);
+}
+assert.equal(G.villainCards('cosmico','zombies',4),1);
+const old=generate(1,'Hank Pym, Yellowjacket','zombies',false,SETS_ALL,null,true);
+old.goldenLevel='cosmico';old.goldenEquipped=[];
+old.notes.push('Golden Solo Jaco’s · Cósmico: 2 cartas de villano por turno, rotación del HQ.');
+const revised=G.preparationRules(old);
+assert(revised.notes.some(n=>n.includes('1 carta de villano por turno · excepción por derrota con 3 fugas')));
+assert(!revised.notes.some(n=>n.includes('2 cartas de villano por turno')));
+assert.deepEqual(G.preparationRules(revised),revised);
+assert.deepEqual(revised.heroes,old.heroes);
+const oldActive=G.begin({...G.blank(),difficulty:'cosmico'},{preparation:old});
+assert.deepEqual(G.normalize(JSON.parse(JSON.stringify(oldActive))),oldActive);
+assert.deepEqual(G.preparationRules(G.normalize(oldActive).active.preparation),revised);
+assert.equal(G.balance(oldActive),0);
+const nexus=generate(1,'Hank Pym, Yellowjacket','nexus',false,SETS_ALL,null,true);
+nexus.goldenLevel='legendario';
+assert(G.preparationRules(nexus).notes.some(n=>n.includes('1 carta de villano en los turnos 1–3; 2 cartas desde el turno 4')));
+const normal=generate(1);assert.equal(G.preparationRules(normal),normal);
+console.log('Ritmo y rescate comprobados para los 20 planes y las cuatro dificultades; preparación guardada compatible.');

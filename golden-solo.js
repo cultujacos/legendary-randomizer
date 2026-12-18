@@ -8,6 +8,32 @@
     legendario:{name:'Legendario',attack:2,support:0,enemy:1,bonus:3},
     cosmico:{name:'Cósmico',attack:4,support:0,enemy:2,bonus:5}
   };
+  // Solo se limita el revelado inicial del turno; los efectos de cartas se resuelven íntegros.
+  const ESCAPE_LIMITS=Object.freeze({
+    kungfu:{limit:2,name:'Master the Mysteries of Kung-Fu'},
+    fountain:{limit:3,name:'The Fountain of Eternal Life'},
+    zombies:{limit:3,name:'Marvel Zombies'},
+    sidekicks:{limit:4,name:'Corrupt the Next Generation of Heroes'},
+    ambitions:{limit:4,name:'Sinister Ambitions'}
+  });
+  function villainCards(level,schemeId,turn,rescue=false){
+    if(!isLevel(level)||!Number.isInteger(turn)||turn<1)throw Error('Dificultad o turno no válido.');
+    const base=own(ESCAPE_LIMITS,schemeId)?1:level==='cosmico'||(level==='legendario'&&turn>=4)?2:1;
+    return base-(rescue?1:0);
+  }
+  function paceText(level,schemeId){
+    if(own(ESCAPE_LIMITS,schemeId))return '1 carta de villano por turno · excepción por derrota con '+ESCAPE_LIMITS[schemeId].limit+' fugas';
+    const early=villainCards(level,schemeId,1),late=villainCards(level,schemeId,4);
+    return early===late?(early===1?'1 carta de villano por turno':'2 cartas de villano por turno'):'1 carta de villano en los turnos 1–3; 2 cartas desde el turno 4';
+  }
+  function preparationRules(r){
+    if(!r.golden)return r;
+    const level=isLevel(r.goldenLevel)?r.goldenLevel:'vengador',l=LEVELS[level];
+    const pace='Golden Solo Jaco’s · '+l.name+': '+paceText(level,r.scheme.id)+'. Rotación del HQ, rescate estratégico y quinto golpe al mastermind principal. Resistencia adicional del jefe: +'+l.attack+'; apoyos de emergencia: '+l.support+'.';
+    const rescue='Rescate estratégico: antes de revelar, entrega un civil rescatado para revelar una carta inicial menos (puede quedar 0); los efectos obligatorios de las cartas no se reducen.';
+    const notes=r.notes.filter(n=>!/^Golden Solo Jaco’s · (Agente|Vengador|Legendario|Cósmico):/.test(n)&&!n.startsWith('Rescate estratégico: antes de revelar,')).map(n=>n.replace('revela allí las dos cartas (o una si gastas un civil)','revela allí las cartas iniciales que correspondan a tu dificultad y plan, descontando una si gastas un civil').replace('Las dos cartas del turno se resuelven por separado','Las cartas del turno se resuelven por separado'));
+    return {...r,notes:[...notes,pace,rescue]};
+  }
   const SHOP=[
     {id:'civil',name:'Rescate anticipado',cost:5,desc:'Empieza con un Bystander rescatado (de la reserva, no del mazo de villanos).'},
     {id:'hq',name:'Renovar el HQ',cost:8,desc:'Una vez por partida, antes de reclutar, puedes poner las cinco cartas del HQ debajo del mazo de héroes y rellenar el HQ.'},
@@ -87,7 +113,7 @@
     const item={...active,master:active.master||master.trim().slice(0,200),scheme:active.scheme||scheme.trim().slice(0,200),ended:new Date().toISOString(),result,tactics,noEscapes:result==='win'&&!!noEscapes};
     return {...s,active:null,history:[...s.history,item]};
   }
-  const core={KEY,LEVELS,SHOP,blank,normalize,xpFor,balance,total,spent,purchased,equipped,begin,finish};
+  const core={KEY,LEVELS,ESCAPE_LIMITS,villainCards,paceText,preparationRules,SHOP,blank,normalize,xpFor,balance,total,spent,purchased,equipped,begin,finish};
   if(typeof module!=='undefined')module.exports=core;
   if(!root.document){root.GoldenSoloCore=core;return;}
   const $=id=>document.getElementById(id);
@@ -120,7 +146,7 @@
     $('gs-level').value=selectedLevel();
     $('gs-level').disabled=!!state.active||blocked;
     const l=LEVELS[selectedLevel()];
-    $('gs-level-info').textContent='Mastermind +'+l.attack+' ataque requerido · '+l.support+' apoyos · '+l.enemy+' esbirros iniciales en ciudad';
+    $('gs-level-info').textContent='Mastermind +'+l.attack+' ataque requerido · '+l.support+' apoyos · '+l.enemy+' esbirros iniciales en ciudad · '+paceText(selectedLevel(),state.active?.preparation?.scheme?.id)+' (los planes sensibles a fugas pueden limitar el ritmo)';
     $('gs-equipped').textContent=state.equipped.length+'/3 equipadas';
     $('gs-shop').innerHTML=SHOP.map(u=>{
       const owned=state.unlocked.includes(u.id),on=state.equipped.includes(u.id);
@@ -134,7 +160,7 @@
     if(state.active){
       const a=state.active;
       $('gs-current').textContent=[a.master,a.scheme].filter(Boolean).join(' · ')||'Partida manual';
-      $('gs-current-rules').textContent=LEVELS[a.level].name+' · '+(a.equipped.length?a.equipped.map(id=>byId(id).name).join(', '):'Sin mejoras equipadas');
+      $('gs-current-rules').textContent=LEVELS[a.level].name+' · '+(a.equipped.length?a.equipped.map(id=>byId(id).name).join(', '):'Sin mejoras equipadas')+' · '+paceText(a.level,a.preparation?.scheme?.id)+(a.preparation?'':' · Si el plan pierde con 4 o menos fugas, revela solo 1.');
       $('gs-manual-fields').hidden=!!a.preparation;
       $('gs-show-prep').hidden=!a.preparation;
       $('gs-finish').disabled=blocked;
@@ -206,8 +232,8 @@
       <details class="gs-block"><summary>Reglas de Golden Solo Jaco's y ganancias de XP</summary>
         <ol><li>Prepara 5 héroes, 2 grupos de villanos, 10 esbirros (incluidos los iniciales en ciudad), 2 Bystanders, 5 Master Strikes y los Twists del plan. El Scheme modifica la preparación; respeta Always Leads. Si participa Ultron y sus Sentries son el grupo de esbirros, aparta 5 de los 10 como reserva para los Master Strikes; los otros 5 se reparten entre el mazo y la ciudad según dificultad. Un solo mazo de 8 agentes y 4 soldados.</li>
         <li>Al inicio de cada turno, excepto el primero, aparta del juego el héroe de más a la izquierda del HQ (no es KO), desplaza los restantes y rellena por la derecha.</li>
-        <li>Antes de revelar villanos puedes entregar un civil rescatado al Mastermind para revelar una sola carta en vez de dos (máximo uno por turno). Cada civil entregado por esta regla aumenta en 1 el ataque necesario para golpearlo; tras un golpe exitoso recuperas todos esos civiles. Mantenlos separados de los Bystanders capturados por habilidades de carta (por ejemplo, los Demon Goblins de Madelyne).</li>
-        <li>Revela y resuelve las dos cartas de villanos por separado (o una si gastaste un civil). No reveles una carta adicional automáticamente por un Master Strike. Salvo que el texto de cartas indique algo distinto, tras resolver una cadena de Scheme Twists, pon un héroe del HQ de coste 6 o menos debajo del mazo.</li>
+        <li>Antes de revelar villanos puedes entregar un civil rescatado al Mastermind para revelar una carta inicial menos (máximo uno por turno; si te correspondía revelar una, no revelas ninguna de forma inicial). Cada civil entregado por esta regla aumenta en 1 el ataque necesario para golpearlo; tras un golpe exitoso recuperas todos esos civiles. Mantenlos separados de los Bystanders capturados por habilidades de carta (por ejemplo, los Demon Goblins de Madelyne).</li>
+        <li><strong>Revelado inicial de villanos:</strong> Agente y Vengador: 1 carta por turno. Legendario: 1 carta en los turnos 1–3 y 2 desde el turno 4. Cósmico: 2 cartas por turno. <strong>Excepción:</strong> en cualquier dificultad, si el Scheme pierde con 4 o menos fugas, revela 1 carta por turno: ${Object.values(ESCAPE_LIMITS).map(s=>esc(s.name)+' ('+s.limit+' fugas)').join(', ')}. Resuelve las cartas por separado; revela todas las cartas adicionales que exijan sus efectos. No reveles una carta adicional automáticamente por un Master Strike. Salvo que el texto de cartas indique algo distinto, tras resolver una cadena de Scheme Twists, pon un héroe del HQ de coste 6 o menos debajo del mazo.</li>
         <li>Juega tu mano, recluta y combate. Cada apoyo de emergencia permite robar dos cartas adicionales antes de jugar tu mano (máximo uno por turno). Descartas y robas 6 al terminar.</li>
         <li>Para ganar, derrota las cuatro tácticas del jefe principal y golpéalo una quinta vez sin táctica; cumple además las condiciones del Scheme y de los demás jefes si los hubiera. Aplica la resistencia adicional y los civiles al calcular cada golpe.</li></ol>
         <p>XP: 1 por jugar, +1 por táctica distinta derrotada del jefe principal (hasta 4), +3 por victoria, +2 por victoria sin villanos escapados, +3 por ganar en Legendario o +5 en Cósmico. Las derrotas también dan XP. Puedes anular una partida sin recompensa.</p>

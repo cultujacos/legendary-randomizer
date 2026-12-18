@@ -98,9 +98,9 @@ function settingsFor(p,m,s,golden=false){let v=golden?2:p,h=p<4?1:2,heroes=golde
   else he.push(m.hench);
  }
  if(s.note)notes.push(s.note);
- if(golden&&s.id==='nexus')notes.push('Golden Solo Jaco’s: elige una Realidad al inicio de cada turno y revela allí las dos cartas (o una si gastas un civil). Si un Twist destruye esa Realidad, elige otra para resolver las cartas pendientes. Todos los enemigos entran en la misma ciudad.');
+ if(golden&&s.id==='nexus')notes.push('Golden Solo Jaco’s: elige una Realidad al inicio de cada turno y revela allí las cartas iniciales que correspondan a tu dificultad y plan, descontando una si gastas un civil. Si un Twist destruye esa Realidad, elige otra para resolver las cartas pendientes. Todos los enemigos entran en la misma ciudad.');
  if(golden&&s.id==='fragmented')notes.push('Golden Solo Jaco’s: variante de dificultad extrema. Una sola dimensión de una casilla, 2 Twists en total y 3 grupos de villanos. Revela las cartas de una en una; los enemigos desplazan al anterior según las reglas normales, también los esbirros iniciales.');
- if(golden&&s.id==='smash')notes.push('Golden Solo Jaco’s: en cada entrada de un villano (incluidos los iniciales), elige una de las dos ciudades de tres espacios. Las dos cartas del turno se resuelven por separado; los efectos del plan se mantienen.');
+ if(golden&&s.id==='smash')notes.push('Golden Solo Jaco’s: en cada entrada de un villano (incluidos los iniciales), elige una de las dos ciudades de tres espacios. Las cartas del turno se resuelven por separado; los efectos del plan se mantienen.');
  if(s.id==='kungfu')notes.push('El Círculo de Kung-Fu de villanos y mastermind corresponde al número de Twists acumulados junto al plan.');
  if(s.id==='fountain')notes.push('Todos los villanos y tácticas tienen Fateful Resurrection.');
  if(s.id==='plague'&&golden)notes.push('Golden Solo Jaco’s: si sale un héroe del HQ por rotación o renovación, deja la herida asociada a la casilla del HQ hasta que se reclute un héroe de esa casilla o el plan la retire.');
@@ -207,6 +207,7 @@ function refreshOptions(){
 function origin(r,n){return esc(SETS[r.origins[n]]||'');}
 function requiredTag(r,k,n){return Array.isArray(r.required?.[k])&&r.required[k].includes(n)?' · <b class="tag">OBLIGATORIO</b>':'';}
 function render(r){
+ r=GoldenSolo.preparationRules(r);
  current=r;$('copy').disabled=false;$('print').disabled=false;
  const hc=r.golden?goldenHenchText(r):r.p===1?'2 al mazo + 2 a la ciudad':'10 cartas',extras=[
  ...r.extraHeroes.map(x=>check('<b>'+esc(x.name)+'</b> · '+x.count+' cartas al mazo de villanos <small>'+origin(r,x.name)+'</small>')),
@@ -224,11 +225,11 @@ function run(record=false){
  try{localStorage.setItem('legendary-collection-v2',JSON.stringify({sets:activeSets(),p:golden?1:+$('players').value,golden,mode:$('mode').value,master:$('master').value,scheme:$('scheme').value,result:current}));}catch{}
  if(golden&&record===true&&GoldenSolo.hasActive()){$('status').textContent='Ya hay una partida Golden Solo en curso. Registra el resultado o cancélala antes de generar otra.';$('gs-match').scrollIntoView({behavior:'smooth',block:'center'});return;}
  try{
-  const r=generate(golden?1:+$('players').value,$('master').value,$('scheme').value,$('mode').value==='epic',activeSets(),marvelHistory,golden);
+  let r=generate(golden?1:+$('players').value,$('master').value,$('scheme').value,$('mode').value==='epic',activeSets(),marvelHistory,golden);
   if(golden){
    const cfg=GoldenSolo.getConfig(),l=GoldenSolo.LEVELS[cfg.level];
    r.goldenLevel=cfg.level;r.goldenEquipped=cfg.equipped;
-   r.notes.push('Golden Solo Jaco’s · '+l.name+': 2 cartas de villano por turno, rotación del HQ, rescate estratégico y quinto golpe al mastermind principal. Resistencia adicional del jefe: +'+l.attack+'; apoyos de emergencia: '+l.support+'.');
+   r=GoldenSolo.preparationRules(r);
    if(l.enemy)r.notes.push('Escoge '+l.enemy+' esbirros aleatorios disponibles tras apartar cualquier reserva obligatoria: entran en la ciudad antes del primer turno (resuelve Ambush); quedan '+(10-(r.ultronReserve||0)-l.enemy)+' en el mazo.');
    for(const id of cfg.equipped){const u=GoldenSolo.SHOP.find(x=>x.id===id);r.notes.push('Mejora equipada · '+u.name+': '+u.desc);}
    if(record===true&&cfg.equipped.includes('sidekick')&&!activeSets().includes('sw1')&&!confirm('Hay una mejora de Sidekick equipada y Secret Wars 1 no está seleccionado. Confirma que tienes una reserva física de Sidekicks disponible para esta partida.'))return;

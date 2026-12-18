@@ -1,5 +1,5 @@
 (() => {
-  const APP_VERSION = '1.9.1';
+  const APP_VERSION = '1.9.2';
   let pendingUpdate = null;
   let updating = false;
   const bust = () => {
