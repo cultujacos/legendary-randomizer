@@ -9,7 +9,7 @@
 <section id="golden-panel" hidden aria-label="Campaña Golden Solo Jaco’s"></section><div id="no-repeat-anchor"></div><div class="result-head"><h2>Tu universo de juego</h2><div><button id="go-dictionary" class="quiet" type="button">📖 Consultar habilidades</button><button id="copy" class="quiet">Copiar preparación</button><button id="print" class="quiet">Imprimir</button></div></div><p id="status" role="status"></p>
 <section id="result" aria-live="polite"></section>
 <div id="copy-fallback" hidden><label for="copy-text">Preparación para copiar</label><textarea id="copy-text" rows="12" readonly></textarea></div>
-<details class="sources"><summary>Contenido, reglas y fuentes</summary><p>Con las tres cajas: 38 héroes, 12 masterminds, 20 planes, 17 grupos de villanos y 9 grupos de esbirros. Los nombres se conservan en inglés para localizar tus cartas. Cada componente indica su caja.</p><p>El modo épico sortea solo los cuatro jefes de What If, que tienen reverso épico. Los ocho de Secret Wars se usan en modo normal. Esta herramienta prepara partidas cooperativas; no activa la variante de jugador mastermind.</p><p>Build an Army of Annihilation (otros henchmen de al menos 10 cartas): sustitución elegida por Jaco. Se reserva un grupo adicional distinto del usado en el mazo y se colocan 10 cartas en KO como Annihilation Wave.</p><p>Se mantienen las cantidades de What If y se aplican las modificaciones de cada plan. Los planes tienen prioridad sobre Always Leads. Las reglas durante la partida se consultan en las cartas. El azar no garantiza una dificultad equilibrada.</p><p><a href="https://www.boardgame-news.com/rules/Legendary_WhatIf_Rulebook.pdf" target="_blank" rel="noopener">Reglamento What If</a> · <a href="https://www.legendarycardgame.com/whatif" target="_blank" rel="noopener">Cartas What If</a> · <a href="https://www.legendarycardgame.com/secret-wars-volume-1" target="_blank" rel="noopener">Cartas Secret Wars 1</a> · <a href="https://www.legendarycardgame.com/secret-wars-volume-2" target="_blank" rel="noopener">Cartas Secret Wars 2</a></p></details>
+<details class="sources"><summary>Contenido, reglas y fuentes</summary><p>Con las tres cajas: 38 héroes, 12 masterminds, 20 planes, 17 grupos de villanos y 9 grupos de esbirros. Los nombres se conservan en inglés para localizar tus cartas. Cada componente indica su caja.</p><p>El modo épico sortea solo los cuatro jefes de What If, que tienen reverso épico. Los ocho de Secret Wars se usan en modo normal. Esta herramienta prepara partidas cooperativas; no activa la variante de jugador mastermind.</p><p>Build an Army of Annihilation (otros henchmen de al menos 10 cartas): sustitución elegida por Jaco. Se reserva un grupo adicional distinto del usado en el mazo y se colocan 10 cartas en KO como Annihilation Wave.</p><p>Se mantienen las cantidades de What If y se aplican las modificaciones de cada plan. Las obligaciones ocupan plaza antes de sortear; el historial no puede excluir una carta concreta obligatoria. Los planes tienen prioridad sobre Always Leads cuando procede. En el solitario What If oficial se permite ignorar Always Leads salvo excepciones de carta (Ultron); este Randomizer prioriza los grupos del jefe cuando encajan, según la preferencia de Jaco. Golden Solo sigue sus propias reglas. Las reglas durante la partida se consultan en las cartas. El azar no garantiza una dificultad equilibrada.</p><p><a href="https://www.boardgame-news.com/rules/Legendary_WhatIf_Rulebook.pdf" target="_blank" rel="noopener">Reglamento What If</a> · <a href="https://www.legendarycardgame.com/whatif" target="_blank" rel="noopener">Cartas What If</a> · <a href="https://www.legendarycardgame.com/secret-wars-volume-1" target="_blank" rel="noopener">Cartas Secret Wars 1</a> · <a href="https://www.legendarycardgame.com/secret-wars-volume-2" target="_blank" rel="noopener">Cartas Secret Wars 2</a></p></details>
 <section class="dictionary" id="diccionario" aria-labelledby="dictionary-title">
 <div class="dictionary-heading"><div><p class="eyebrow">CONSULTA DURANTE LA PARTIDA</p><h2 id="dictionary-title">📖 Diccionario de habilidades</h2><p class="subtitle">Nombres de habilidades en inglés y explicaciones y ejemplos en español.</p></div><button type="button" id="dictionary-toggle" aria-expanded="false" aria-controls="dictionary-body">Abrir diccionario</button></div>
 <div id="dictionary-body" hidden><div class="dictionary-tools"><label for="dictionary-search">Buscar habilidad<input id="dictionary-search" type="search" placeholder="Ej.: Teleport, Soulbind, Patrol…" autocomplete="off"></label><label for="dictionary-set">Expansión<select id="dictionary-set"><option value="all">Todas las expansiones</option><option value="wi">What If…?</option><option value="sw1">Secret Wars Vol. 1</option><option value="sw2">Secret Wars Vol. 2</option><option value="mc">Messiah Complex</option></select></label></div><p id="dictionary-count" class="subtitle" role="status"></p><div id="dictionary-list" class="dictionary-list"></div></div>
@@ -53,9 +53,9 @@ const SCHEMES=[
  {id:'annihilation',name:'Build an Army of Annihilation (otros henchmen de al menos 10 cartas)',set:'sw1',twists:9,note:'Sustitución elegida por Jaco: usa otro grupo de esbirros para representar Annihilation Wave. Coloca 10 cartas de ese grupo adicional en la pila de KO; no las mezcles en el mazo de villanos. Trátalas como Annihilation Henchmen para los efectos del plan.'},
  {id:'sidekicks',name:'Corrupt the Next Generation of Heroes',set:'sw1',twists:8,note:'Mezcla 10 Sidekicks en el mazo de villanos; quedan 5 en su reserva.'},
  {id:'hands',name:'Crush Them with My Bare Hands',set:'sw1',twists:5},
- {id:'alliance',name:'Dark Alliance',set:'sw1',twists:8,note:'El segundo mastermind entra con 1 táctica en el primer Twist; podrá recibir las restantes. Mantén sus cartas aparte hasta entonces.'},
+ {id:'alliance',name:'Dark Alliance',set:'sw1',twists:8,note:'Reserva el segundo mastermind y sus 4 tácticas: entra con 1 táctica en el Twist 1 y recibe otra en cada Twist 2–4 si sigue en juego.'},
  {id:'fragmented',name:'Fragmented Realities',set:'sw1',extraVillain:1,note:'Reparte el mazo sin Twists en partes iguales, una por jugador; añade 2 Twists a cada parte. Cada jugador tiene una dimensión de una sola casilla; no hay ciudad normal.'},
- {id:'tyrants',name:'Master of Tyrants',set:'sw1',twists:8,note:'Mezcla las 12 tácticas de los tres jefes extra en el mazo de villanos. Sus cartas de mastermind no entran en juego.'},
+ {id:'tyrants',name:'Master of Tyrants',set:'sw1',twists:8,note:'Mezcla las 12 tácticas de los tres jefes extra en el mazo de villanos como Tyrant Villains: conservan ataque impreso pero no habilidades. Sus cartas de mastermind no entran en juego.'},
  {id:'plague',name:'Pan-Dimensional Plague',set:'sw1',twists:10},
  {id:'smash',name:'Smash Two Dimensions Together',set:'sw1',twists:8,extraVillain:1,note:'Coloca el mazo en el Banco. Juega con dos ciudades paralelas de tres espacios; elimina Banco y Alcantarillas.'},
  {id:'hordes',name:'Deadlands Hordes Charge the Wall',set:'sw2',twists:8,extraVillain:1},
@@ -69,14 +69,19 @@ const SCHEMES=[
 const RISE=['Zombie Avengers','The Deadlands'];
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function pick(pool,n,required=[]){required=[...new Set(required)];if(required.some(x=>!pool.includes(x))||required.length>n||pool.length<n)throw Error('No hay suficientes cartas compatibles en las cajas seleccionadas.');return shuffle([...required,...shuffle(pool.filter(x=>!required.includes(x))).slice(0,n-required.length)]);}
+// Las obligaciones concretas se toman del catálogo activo, aunque hayan salido antes.
+function pickRequired(all,eligible,n,required=[]){
+ required=[...new Set(required)];
+ if(required.some(x=>!all.includes(x)))throw Error('Falta una carta obligatoria en las cajas activadas.');
+ return pick([...new Set([...required,...eligible])],n,required);
+}
 function catalog(sets){const included=x=>sets.includes(x.set);return {heroes:HEROES.filter(included),villains:VILLAINS.filter(included),henchmen:HENCHMEN.filter(included),masters:MASTERS.filter(included),schemes:SCHEMES.filter(included)};}
-const GOLDEN_EXCLUDED=new Set(['nexus','fragmented','smash']);
 function settingsFor(p,m,s,golden=false){let v=golden?2:p,h=p<4?1:2,heroes=golden?5:p===1?3:p===5?6:5,b=golden?2:[0,1,2,8,8,16][p],twists=s.twists,notes=[];const vr=[],hr=[],he=[];
  if(s.unavailable)throw Error(s.unavailable);
- if(s.id==='nexus'){v=Math.max(3,p);twists=v*2;notes.push('Forma una Realidad por grupo de villanos con 2 Twists cada una. Distribuye esbirros, espectadores y Master Strikes lo más uniformemente posible; baraja cada Realidad por separado.');}
+ if(s.id==='nexus'){v=Math.max(3,p);twists=v*2;notes.push('Forma una Realidad por grupo de villanos con 2 Twists cada una. Distribuye esbirros, espectadores y Master Strikes lo más uniformemente posible; baraja cada Realidad por separado. Cada turno elige de qué Realidad revelas la carta; comparten ciudad.');}
  v+=s.extraVillain||0;
  if(s.extraVillain)notes.push('El número mostrado ya incluye el grupo de villanos adicional del plan.');
- if(s.id==='hands'&&p===1){if(!golden)v++;notes.push(golden?'Golden Solo: los dos grupos de villanos de base ya cubren el requisito del plan para un jugador.':'En solitario este plan añade un grupo de villanos; ya está incluido.');}
+ if(s.id==='hands'&&p===1){v++;notes.push('En solitario este plan añade un grupo de villanos; '+(golden?'3 en total en Golden Solo.':'2 en total en What If.'));}
  if(s.id==='fragmented')twists=p*2;
  if(s.id==='fountain'&&p===1)twists=4;
  if(s.id==='zombies'&&p<=2)b+=3;
@@ -89,49 +94,84 @@ function settingsFor(p,m,s,golden=false){let v=golden?2:p,h=p<4?1:2,heroes=golde
  }
  if(s.hench)he.push(s.hench);
  if(m.hench&&!he.includes(m.hench)){
-  if(he.length===h&&!golden){notes.push('El plan tiene prioridad: '+s.hench+' sustituye a '+m.hench+'. Lee las habilidades del jefe teniendo en cuenta esa sustitución.');}
+  if(he.length===h&&!golden&&!(p===1&&m.name==='Ultron Infinity')){notes.push('El plan tiene prioridad: '+s.hench+' sustituye a '+m.hench+'. Lee las habilidades del jefe teniendo en cuenta esa sustitución.');}
   else he.push(m.hench);
  }
  if(s.note)notes.push(s.note);
+ if(golden&&s.id==='nexus')notes.push('Golden Solo Jaco’s: elige una Realidad al inicio de cada turno y revela allí las dos cartas (o una si gastas un civil). Si un Twist destruye esa Realidad, elige otra para resolver las cartas pendientes. Todos los enemigos entran en la misma ciudad.');
+ if(golden&&s.id==='fragmented')notes.push('Golden Solo Jaco’s: variante de dificultad extrema. Una sola dimensión de una casilla, 2 Twists en total y 3 grupos de villanos. Revela las cartas de una en una; los enemigos desplazan al anterior según las reglas normales, también los esbirros iniciales.');
+ if(golden&&s.id==='smash')notes.push('Golden Solo Jaco’s: en cada entrada de un villano (incluidos los iniciales), elige una de las dos ciudades de tres espacios. Las dos cartas del turno se resuelven por separado; los efectos del plan se mantienen.');
+ if(s.id==='kungfu')notes.push('El Círculo de Kung-Fu de villanos y mastermind corresponde al número de Twists acumulados junto al plan.');
+ if(s.id==='fountain')notes.push('Todos los villanos y tácticas tienen Fateful Resurrection.');
+ if(s.id==='plague'&&golden)notes.push('Golden Solo Jaco’s: si sale un héroe del HQ por rotación o renovación, deja la herida asociada a la casilla del HQ hasta que se reclute un héroe de esa casilla o el plan la retire.');
  return {v,h,heroes,b,twists,vr,hr,he,notes};
 }
 function generate(p,masterName='',schemeId='',epic=false,sets=['wi','sw1','sw2'],history=null,golden=false){
  if(!Number.isInteger(p)||p<1||p>5)throw Error('Elige de 1 a 5 jugadores.');
  if(!sets.length)throw Error('Activa al menos una caja.');
  if(golden&&p!==1)throw Error('Golden Solo requiere un solo jugador.');
- if(golden&&GOLDEN_EXCLUDED.has(schemeId))throw Error('Este plan tiene una estructura especial de ciudad o mazos y queda fuera de Golden Solo Jaco’s por ahora.');
- const c=catalog(sets), eligible=(k,a)=>history?history.available(k,a):a;let ms=c.masters.filter(m=>(!masterName||m.name===masterName)&&(!epic||m.epic)&&(!history||history.allow('masters',m.name)));let ss=c.schemes.filter(s=>(!schemeId||s.id===schemeId)&&!s.unavailable&&(!golden||!GOLDEN_EXCLUDED.has(s.id))&&(!history||history.allow('schemes',s.name)));
+ const c=catalog(sets), eligible=(k,a)=>history?history.available(k,a):a;let ms=c.masters.filter(m=>(!masterName||m.name===masterName)&&(!epic||m.epic)&&(!history||history.allow('masters',m.name)));let ss=c.schemes.filter(s=>(!schemeId||s.id===schemeId)&&!s.unavailable&&(!history||history.allow('schemes',s.name)));
  if(schemeId&&c.schemes.find(s=>s.id===schemeId)?.unavailable)throw Error(c.schemes.find(s=>s.id===schemeId).unavailable);
  if(!ms.length)throw Error('No quedan Masterminds compatibles disponibles. Resetea Masterminds o cambia las casillas, las cajas o el modo épico.');
- const pairs=[];for(const m of ms)for(const s of ss){const cfg=settingsFor(p,m,s,golden);let need=cfg.vr.length;if(s.id==='zombies'&&!cfg.vr.some(x=>RISE.includes(x)))need++;if(need<=cfg.v&&cfg.v<=c.villains.length&&cfg.h<=c.henchmen.length)pairs.push([m,s]);}
- if(!pairs.length)throw Error('No quedan combinaciones compatibles. Resetea una categoría agotada o cambia las cajas y la selección.');
+ const pairs=[];for(const m of ms)for(const s of ss){const cfg=settingsFor(p,m,s,golden);let need=cfg.vr.length;if(s.id==='zombies'&&!cfg.vr.some(x=>RISE.includes(x)))need++;if(need<=cfg.v&&new Set(cfg.he).size<=cfg.h&&cfg.v<=c.villains.length&&cfg.h<=c.henchmen.length)pairs.push([m,s]);}
+ if(!pairs.length){
+  if(masterName&&schemeId&&ms.length&&ss.length){const cfg=settingsFor(p,ms[0],ss[0],golden);if(new Set(cfg.he).size>cfg.h)throw Error('Mastermind y Scheme exigen grupos de esbirros distintos y no caben en la preparación. Elige otra combinación.');}
+  throw Error('No quedan combinaciones compatibles. Resetea una categoría agotada o cambia las cajas y la selección.');
+ }
  for(const [master,scheme] of shuffle(pairs)) {
  try {
  const cfg=settingsFor(p,master,scheme,golden);let {vr,hr,he,notes}=cfg;
- let villainPool=eligible('villains',c.villains.map(x=>x.name));
- if(scheme.id==='zombies'){
-  let chosenRise=vr.find(x=>RISE.includes(x))||pick(villainPool.filter(x=>RISE.includes(x)),1)[0];vr=[...new Set([...vr,chosenRise])];villainPool=villainPool.filter(x=>!RISE.includes(x)||x===chosenRise);
-  notes.push('Marvel Zombies: se usa exactamente un grupo con Rise of the Living Dead.');
- }
- const heroes=pick(eligible('heroes',c.heroes.map(x=>x.name)),cfg.heroes,hr),villains=pick(villainPool,cfg.v,vr),henchmen=pick(eligible('henchmen',c.henchmen.map(x=>x.name)),cfg.h,he);
+ const allHeroes=c.heroes.map(x=>x.name),allVillains=c.villains.map(x=>x.name),allHench=c.henchmen.map(x=>x.name);
  const extraHeroes=[],extraMasters=[],extraHenchmen=[],supplies=[];
- if(scheme.id==='annihilation'){const name=pick(eligible('henchmen',c.henchmen.map(x=>x.name)).filter(x=>!henchmen.includes(x)),1)[0];extraHenchmen.push({name,count:10,destination:'Pila de KO · sustituye Annihilation Wave'});}
- if(['zombies','khonshu'].includes(scheme.id)){
-  const name=pick(eligible('heroes',c.heroes.map(x=>x.name)).filter(x=>!heroes.includes(x)),1)[0],count=scheme.id==='zombies'?8:14;extraHeroes.push({name,count});notes.push('Añade '+count+' cartas '+(count===8?'aleatorias ':'')+'de '+name+' al mazo de villanos. Este héroe es adicional y no entra en el mazo de héroes.'+(count===8?' Aparta sus 6 cartas restantes.':''));
- }
+ // Los jefes activos de reserva se eligen antes de los héroes; un Always Include
+ // suyo ocupa plaza real del HQ, sin romper el tamaño del mazo ni el historial.
  let n=scheme.id==='alliance'?1:['tyrants','secretwars'].includes(scheme.id)?3:0;
- if(n){const pool=c.masters.filter(m=>m.name!==master.name&&(!history||history.allow('masters',m.name))&&(!m.hero||!extraHeroes.some(h=>h.name===m.hero)));for(const name of pick(pool.map(m=>m.name),n)){extraMasters.push({name,tactics:scheme.id==='tyrants'?4:scheme.id==='alliance'?4:1});const m=MASTERS.find(m=>m.name===name);if(m.hero&&scheme.id!=='tyrants'&&!heroes.includes(m.hero)){supplies.push('Reserva las 14 cartas de '+m.hero+': se añaden al mazo de héroes cuando entre '+name+'.');}}
-  if(scheme.id!=='tyrants')notes.push('Los jefes de reserva se usan en versión normal. No añadas sus grupos Always Leads; sí resuelve sus instrucciones de entrada cuando aparezcan.');
+ if(n){
+  const pool=c.masters.filter(m=>m.name!==master.name&&(!history||history.allow('masters',m.name)));
+  for(const name of pick(pool.map(m=>m.name),n)){
+   extraMasters.push({name,tactics:scheme.id==='tyrants'?4:scheme.id==='alliance'?4:1});
+   const m=MASTERS.find(m=>m.name===name);
+   if(m.hero&&scheme.id!=='tyrants'){hr=[...new Set([...hr,m.hero])];notes.push(m.hero+' ocupa una plaza de héroe por el mastermind de reserva '+name+'.');}
+  }
+  if(scheme.id!=='tyrants')notes.push('Los jefes de reserva se usan en versión normal. No añadas grupos Always Leads adicionales al mazo por su aparición. Prepara las cartas necesarias para sus efectos.');
  }
+ let villainCatalog=allVillains;
+ if(scheme.id==='zombies'){
+  // Si el jefe impone un grupo Rise concreto, no lo elimina el historial.
+  // Si no, la elección entre varios grupos Rise sí es un sorteo sin repetición.
+  const chosenRise=vr.find(x=>RISE.includes(x))||pick(eligible('villains',allVillains.filter(x=>RISE.includes(x))),1)[0];
+  vr=[...new Set([...vr,chosenRise])];villainCatalog=allVillains.filter(x=>!RISE.includes(x)||x===chosenRise);
+  notes.push('Marvel Zombies: exactamente un grupo con Rise of the Living Dead ('+chosenRise+').');
+ }
+ const heroes=pickRequired(allHeroes,eligible('heroes',allHeroes),cfg.heroes,hr);
+ const villains=pickRequired(villainCatalog,eligible('villains',villainCatalog),cfg.v,vr);
+ const henchmen=pickRequired(allHench,eligible('henchmen',allHench),cfg.h,he);
+ if(scheme.id==='annihilation'){const name=pick(eligible('henchmen',allHench.filter(x=>!henchmen.includes(x))),1)[0];extraHenchmen.push({name,count:10,destination:'Pila de KO · sustituye Annihilation Wave'});}
+ if(['zombies','khonshu'].includes(scheme.id)){
+  const name=pick(eligible('heroes',allHeroes.filter(x=>!heroes.includes(x))),1)[0],count=scheme.id==='zombies'?8:14;extraHeroes.push({name,count});notes.push('Añade '+count+' cartas '+(count===8?'aleatorias ':'')+'de '+name+' al mazo de villanos. Este héroe es adicional y no entra en el mazo de héroes.'+(count===8?' Aparta sus 6 cartas restantes.':''));
+ }
+ const required={heroes:[...new Set(hr)],villains:[...new Set(vr)],henchmen:[...new Set(he)]};
+ const reused=Object.entries(required).flatMap(([k,names])=>names.filter(x=>history&&!history.allow(k,x)));
+ if(reused.length)notes.push('Obligatorios ya usados (se incluyen igualmente): '+reused.join(', ')+'. El historial solo filtra las plazas sorteadas.');
+ for(const [k,names] of Object.entries(required))if(names.length)notes.push(({heroes:'Héroes',villains:'Villanos',henchmen:'Esbirros'})[k]+': '+names.join(', ')+' · '+names.length+' plaza(s) reservada(s), '+(({heroes:cfg.heroes,villains:cfg.v,henchmen:cfg.h})[k]-names.length)+' al azar.');
+ const activeBosses=[master.name,...(scheme.id==='tyrants'?[]:extraMasters.map(x=>x.name))];
+ const ultronSolo=p===1&&activeBosses.includes('Ultron Infinity');
+ const ultronReserve=golden&&ultronSolo&&henchmen.includes('Ultron Sentries')?5:0;
+ if(ultronSolo){
+  if(ultronReserve)supplies.push('Golden Solo Jaco’s: reserva 5 Ultron Sentries al azar fuera del mazo para sus Master Strikes; los otros 5 se reparten entre el mazo y los esbirros iniciales en ciudad.');
+  else if(henchmen.includes('Ultron Sentries'))supplies.push('Reserva los 6 Ultron Sentries que no entran en la preparación What If para los Master Strikes de Ultron.');
+  else supplies.push('Ultron de reserva: conserva al menos 5 Ultron Sentries no usados aparte, para cuando aparezca y resuelva Master Strikes.');
+ }
+ if(golden&&activeBosses.includes('Madelyne Pryor, Goblin Queen'))notes.push('Golden Solo Jaco’s: separa los civiles entregados mediante rescate estratégico de los Demon Goblins capturados por Madelyne. Los primeros solo aplican el +1 de nuestra variante y se recuperan al golpear; los segundos siguen su carta y bloquean el combate hasta derrotarlos.');
  if(sets.includes('sw1'))supplies.push(scheme.id==='sidekicks'?'Reserva de Sidekicks: 5 cartas (otras 10 están en el mazo de villanos).':'Reserva de Sidekicks: 15 cartas; recluta como máximo uno por turno por 2 puntos de reclutamiento.');
  if(scheme.id==='ambitions')supplies.push('10 Ambitions aleatorias → mazo de villanos.');
  if(scheme.id==='sidekicks')supplies.push('10 Sidekicks → mazo de villanos.');
  if(p===1&&!golden)notes.push('Solitario What If: elige 4 cartas aleatorias del grupo de esbirros; mezcla 2 en el mazo y haz entrar las otras 2 antes del primer turno, resolviendo Ambush. No reveles carta adicional tras un Master Strike.');
  if(p>=4)notes.push('Calentamiento: el primer turno de cada jugador no revela carta de villanos.');
- if(master.name==='Ultron Infinity'&&p===1&&!golden)supplies.push('Guarda los Ultron Sentries no usados para los Master Strikes de Ultron.');
+ 
  if(master.hero)notes.push(master.hero+' se incluye obligatoriamente entre los héroes.');
  const getSet=name=>[...HEROES,...VILLAINS,...HENCHMEN,...MASTERS].find(x=>x.name===name)?.set;
- return {version:2,p,golden,sets,master,scheme,epic,heroes,villains,henchmen,extraHeroes,extraMasters,extraHenchmen,supplies,bystanders:cfg.b,twists:cfg.twists,strikes:5,notes,origins:Object.fromEntries([...heroes,...villains,...henchmen,...extraHeroes.map(x=>x.name),...extraMasters.map(x=>x.name),...extraHenchmen.map(x=>x.name)].map(x=>[x,getSet(x)]))};
+ return {version:3,p,golden,sets,master,scheme,epic,heroes,villains,henchmen,required,ultronReserve,extraHeroes,extraMasters,extraHenchmen,supplies,bystanders:cfg.b,twists:cfg.twists,strikes:5,notes,origins:Object.fromEntries([...heroes,...villains,...henchmen,...extraHeroes.map(x=>x.name),...extraMasters.map(x=>x.name),...extraHenchmen.map(x=>x.name)].map(x=>[x,getSet(x)]))};
  } catch(error) { /* Combinación imposible con las restricciones actuales: probar otra. */ }
  }
  throw Error('No quedan suficientes cartas compatibles sin repetir. Revisa los contadores y resetea una categoría o desactiva su casilla.');
@@ -143,11 +183,14 @@ let current=null;
 const isGolden=()=>$('players').value==='golden';
 const showGolden=()=>{$('golden-panel').hidden=!isGolden();};
 const goldenLevel=r=>GoldenSolo.LEVELS[r.goldenLevel]||GoldenSolo.LEVELS.vengador;
-const goldenHenchText=r=>{const n=goldenLevel(r).enemy;return n?(10-n)+' al mazo + '+n+' a la ciudad':'10 cartas';};
+const goldenHenchText=(r,name=r.henchmen[0])=>{const n=goldenLevel(r).enemy,reserve=name==='Ultron Sentries'&&r.ultronReserve===5?5:0, playable=10-reserve;return (n?(playable-n)+' al mazo + '+n+' a la ciudad':playable+' al mazo')+(reserve?' + 5 en reserva':'');};
 const check=t=>'<li><label><input type="checkbox"> <span>'+t+'</span></label></li>';
 const activeSets=()=>Object.keys(SETS).filter(s=>$('set-'+s).checked);
 const marvelHistory=LegendaryNoRepeat.create('marvel',()=>{const c=catalog(activeSets());return {masters:c.masters.map(x=>x.name),heroes:c.heroes.map(x=>x.name),villains:c.villains.map(x=>x.name),henchmen:c.henchmen.map(x=>x.name),schemes:c.schemes.map(x=>x.name)};});
-marvelHistory.mount($('no-repeat-anchor'));
+const marvelHistoryPanel=marvelHistory.mount($('no-repeat-anchor'));
+const requiredHistoryNote=document.createElement('p');
+requiredHistoryNote.textContent='Las cartas y grupos concretos obligatorios por Mastermind o Scheme se incluyen aunque ya hayan salido. Solo las plazas al azar respetan el historial.';
+marvelHistoryPanel.appendChild(requiredHistoryNote);
 
 function refreshOptions(){
  const c=catalog(activeSets()),oldMaster=$('master').value,oldScheme=$('scheme').value;
@@ -157,11 +200,12 @@ function refreshOptions(){
  for(const [set,label] of Object.entries(SETS)){const group=document.createElement('optgroup');group.label=label;for(const m of c.masters.filter(m=>m.set===set&&($('mode').value!=='epic'||m.epic)))group.append(new Option(m.name,m.name));if(group.children.length)$('master').append(group);}
  if([...$('master').options].some(o=>o.value===oldMaster))$('master').value=oldMaster;
  $('scheme').replaceChildren(new Option('Al azar',''));
- for(const [set,label] of Object.entries(SETS)){const group=document.createElement('optgroup');group.label=label;for(const s of c.schemes.filter(s=>s.set===set)){let o=new Option(s.name,s.id);o.disabled=!!s.unavailable||(isGolden()&&GOLDEN_EXCLUDED.has(s.id));if(o.disabled&&isGolden()&&GOLDEN_EXCLUDED.has(s.id))o.textContent+=' (no compatible con Golden Solo por ahora)';group.append(o);}if(group.children.length)$('scheme').append(group);}
+ for(const [set,label] of Object.entries(SETS)){const group=document.createElement('optgroup');group.label=label;for(const s of c.schemes.filter(s=>s.set===set)){let o=new Option(s.name,s.id);o.disabled=!!s.unavailable;group.append(o);}if(group.children.length)$('scheme').append(group);}
  if([...$('scheme').options].some(o=>o.value===oldScheme&&!o.disabled))$('scheme').value=oldScheme;
  $('collection-count').textContent=c.heroes.length+' héroes · '+c.masters.length+' jefes · '+c.schemes.length+' planes · '+c.villains.length+' grupos de villanos · '+c.henchmen.length+' grupos de esbirros';
 }
 function origin(r,n){return esc(SETS[r.origins[n]]||'');}
+function requiredTag(r,k,n){return Array.isArray(r.required?.[k])&&r.required[k].includes(n)?' · <b class="tag">OBLIGATORIO</b>':'';}
 function render(r){
  current=r;$('copy').disabled=false;$('print').disabled=false;
  const hc=r.golden?goldenHenchText(r):r.p===1?'2 al mazo + 2 a la ciudad':'10 cartas',extras=[
@@ -170,8 +214,8 @@ function render(r){
  ...r.extraHenchmen.map(x=>check('<b>'+esc(x.name)+'</b> · '+x.count+' cartas → '+esc(x.destination)+' <small>'+origin(r,x.name)+'</small>')),
  ...r.supplies.map(x=>check(esc(x)))];
  $('result').innerHTML=`<div class="top-grid"><article class="card boss"><div class="kicker">LA AMENAZA · ${esc(SETS[r.master.set])}</div><h3>${esc(r.master.name)}</h3><span class="tag">${r.epic?'VERSIÓN ÉPICA':'VERSIÓN NORMAL'} · ${r.golden?'GOLDEN SOLO JACO’S · '+esc(goldenLevel(r).name).toUpperCase():r.p+' '+(r.p===1?'JUGADOR':'JUGADORES')}</span><p>Prepara el jefe y sus 4 tácticas boca abajo y barajadas.</p></article><article class="card scheme"><div class="kicker">EL PLAN · ${esc(SETS[r.scheme.set])}</div><h3>${esc(r.scheme.name)}</h3><span class="tag">${r.twists} SCHEME TWISTS</span><p>${r.scheme.id==='annihilation'?'Incluye la sustitución de esbirros elegida por Jaco.':'Las cantidades y los componentes extra de este plan están incluidos abajo.'}</p></article></div>
- <section class="hero-section"><div class="section-line"><h3>Tu equipo de héroes</h3><span>${r.heroes.length} héroes · ${r.heroes.length*14} cartas</span></div><div class="heroes">${r.heroes.map(x=>`<div class="hero"><i>${esc(x.split(' ').map(a=>a[0]).slice(0,2).join(''))}</i><div><b>${esc(x)}</b><small>${origin(r,x)} · 14 cartas</small></div></div>`).join('')}</div></section>
- <div class="lower"><article class="card"><div class="kicker">MAZO DE VILLANOS</div><h3>Villanos y esbirros</h3><ul class="checklist">${r.villains.map(x=>check(esc(x)+' <span class="tag">· 8 cartas</span><small>'+origin(r,x)+'</small>')).join('')}${r.henchmen.map(x=>check(esc(x)+' <span class="tag">· '+hc+'</span><small>'+origin(r,x)+'</small>')).join('')}</ul><div class="stats">${[[r.bystanders,'Bystanders'],[5,'Master Strikes'],[r.twists,'Scheme Twists']].map(([n,t])=>`<div class="stat"><strong>${n}</strong><span>${t}</span></div>`).join('')}</div>${extras.length?'<h3 class="extra-title">Componentes adicionales</h3><ul class="checklist">'+extras.join('')+'</ul>':''}</article>
+ <section class="hero-section"><div class="section-line"><h3>Tu equipo de héroes</h3><span>${r.heroes.length} héroes · ${r.heroes.length*14} cartas</span></div><div class="heroes">${r.heroes.map(x=>`<div class="hero"><i>${esc(x.split(' ').map(a=>a[0]).slice(0,2).join(''))}</i><div><b>${esc(x)}</b><small>${origin(r,x)} · 14 cartas${requiredTag(r,'heroes',x)}</small></div></div>`).join('')}</div></section>
+ <div class="lower"><article class="card"><div class="kicker">MAZO DE VILLANOS</div><h3>Villanos y esbirros</h3><ul class="checklist">${r.villains.map(x=>check(esc(x)+' <span class="tag">· 8 cartas</span><small>'+origin(r,x)+requiredTag(r,'villains',x)+'</small>')).join('')}${r.henchmen.map(x=>check(esc(x)+' <span class="tag">· '+(r.golden?goldenHenchText(r,x):hc)+'</span><small>'+origin(r,x)+requiredTag(r,'henchmen',x)+'</small>')).join('')}</ul><div class="stats">${[[r.bystanders,'Bystanders'],[5,'Master Strikes'],[r.twists,'Scheme Twists']].map(([n,t])=>`<div class="stat"><strong>${n}</strong><span>${t}</span></div>`).join('')}</div>${extras.length?'<h3 class="extra-title">Componentes adicionales</h3><ul class="checklist">'+extras.join('')+'</ul>':''}</article>
  <article class="card"><div class="kicker">ANTES DEL PRIMER TURNO</div><h3>Listos para jugar</h3><ul class="checklist">${check(r.golden?'Un jugador: 8 agentes + 4 soldados S.H.I.E.L.D. Aplica las mejoras equipadas antes de barajar y robar.':'Cada jugador: 8 agentes + 4 soldados S.H.I.E.L.D. Baraja y roba 6 cartas.')}${check('Baraja los '+r.heroes.length+' héroes y revela 5 cartas en el HQ.')}${check('Prepara las reservas de oficiales, heridas y espectadores.')}${check('Lee el plan y las habilidades del mastermind antes de comenzar.')}</ul><ul class="notes">${r.notes.map(n=>'<li>'+linkKeywordsInText(n)+'</li>').join('')}</ul>${quickKeywordHTML(r)}</article></div>`;
  try{localStorage.setItem('legendary-collection-v2',JSON.stringify({sets:activeSets(),p:r.p,golden:!!r.golden,mode:$('mode').value,master:$('master').value,scheme:$('scheme').value,result:r}));}catch{}
 }
@@ -185,7 +229,7 @@ function run(record=false){
    const cfg=GoldenSolo.getConfig(),l=GoldenSolo.LEVELS[cfg.level];
    r.goldenLevel=cfg.level;r.goldenEquipped=cfg.equipped;
    r.notes.push('Golden Solo Jaco’s · '+l.name+': 2 cartas de villano por turno, rotación del HQ, rescate estratégico y quinto golpe al mastermind principal. Resistencia adicional del jefe: +'+l.attack+'; apoyos de emergencia: '+l.support+'.');
-   if(l.enemy)r.notes.push('Escoge '+l.enemy+' esbirros aleatorios del grupo obligatorio o sorteado: entran en la ciudad antes del primer turno (resuelve Ambush); quedan '+(10-l.enemy)+' en el mazo.');
+   if(l.enemy)r.notes.push('Escoge '+l.enemy+' esbirros aleatorios disponibles tras apartar cualquier reserva obligatoria: entran en la ciudad antes del primer turno (resuelve Ambush); quedan '+(10-(r.ultronReserve||0)-l.enemy)+' en el mazo.');
    for(const id of cfg.equipped){const u=GoldenSolo.SHOP.find(x=>x.id===id);r.notes.push('Mejora equipada · '+u.name+': '+u.desc);}
    if(record===true&&cfg.equipped.includes('sidekick')&&!activeSets().includes('sw1')&&!confirm('Hay una mejora de Sidekick equipada y Secret Wars 1 no está seleccionado. Confirma que tienes una reserva física de Sidekicks disponible para esta partida.'))return;
    if(record===true)GoldenSolo.start(r);
